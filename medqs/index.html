@@ -2100,6 +2100,30 @@ table.term-tbl .status.ok, table.term-tbl .ok { color: #7FD3A6; }
           <div id="atAltBody"></div>
         </section>
       </div>
+      <details class="card" id="atLtpd" style="margin-top:16px;padding:16px 24px" data-ask="LTPD 與通過／不通過樣本數說明">
+        <summary>LTPD 是什麼、什麼時候用、計畫書怎麼寫</summary>
+        <div class="scroll-x"><table>
+          <tr><th>名詞</th><th>白話意思</th></tr>
+          <tr><td><b>LTPD</b></td><td>「壞到這個程度一定要抓到」的不良率。不良率真的這麼高時，方案要有很高機率判不合格。</td></tr>
+          <tr><td><b>信心水準</b></td><td>不良率等於 LTPD 時會被判不合格的機率；1 − 信心就是壞批過關的風險。</td></tr>
+          <tr><td><b>可靠度</b></td><td>1 − LTPD。全過時可宣稱「至少多少比例會通過」。95/95 ＝ 95% 信心、95% 可靠度。</td></tr>
+          <tr><td><b>AQL（對照）</b></td><td>「好到這個程度要能放行」的不良率，用在進料、出貨的連續批次，不是驗證。</td></tr>
+        </table></div>
+        <div class="scroll-x" style="margin-top:12px"><table>
+          <tr><th>情境</th><th>用 LTPD（本頁）？</th></tr>
+          <tr><td>設計驗證：功能過／不過（保險鎖定、乾擊不失效）</td><td><b>適合</b></td></tr>
+          <tr><td>滅菌後包裝完整、運輸後功能與包裝</td><td><b>適合</b></td></tr>
+          <tr><td>製程確效（PQ）各批抽樣判定</td><td><b>適合</b></td></tr>
+          <tr><td>可用性測試的任務成功</td><td><b>適合</b>（可允許少數失敗）</td></tr>
+          <tr><td>進料、出貨批次抽檢</td><td>改用「計數型 AQL」</td></tr>
+          <tr><td>擊發力、拉力、尺寸等量測值</td><td>改用「允差區間樣本數」或 t 檢定</td></tr>
+          <tr><td>新舊設計、與比對品一樣好</td><td>改用「同等性（TOST）」</td></tr>
+        </table></div>
+        <p style="margin:12px 0 0;font-size:14px"><b>規劃步驟：</b>① 確認是過／不過資料 → ② 依失效嚴重度選可靠度 → ③ 信心一般 95% → ④ 允許失效建議 0 → ⑤ 選最差條件的代表型號 → ⑥ 三個參數一起寫進計畫書。</p>
+        <p style="margin:8px 0 0;font-size:14px"><b>理由範本：</b>本項為通過／不通過試驗，依失效嚴重度採 ○○% 信心、可靠度 ○○%（LTPD ○○%），允許失效 ○ 個，依二項分布計算需 n = ○○。代表型號為 ○○，理由：○○。失效數 ≤ ○ 時判定符合。</p>
+        <p style="margin:8px 0 0;font-size:14px"><b>常見誤解：</b>全過不等於不良率 0%；只寫「LTPD 10%」不夠，要同時寫信心與允許失效數；可靠度依風險決定，不依預算決定。</p>
+        <p style="margin:8px 0 0"><a class="link" href="https://chiuchangru.github.io/DMAIC_02/medqs/learn.html#s7" target="_blank" rel="noopener">動手看 OC 曲線與樣本數速查表（統計觀念圖解第 7 章）↗</a></p>
+      </details>
     </div>
 
     <div data-tview="prop" hidden>
