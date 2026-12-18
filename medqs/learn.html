@@ -210,7 +210,7 @@ footer a, .card a { color: var(--act-text); }
     <a href="#s4" data-tab="s4" aria-current="false">4 比例與卡方入門</a>
     <a href="#s5" data-tab="s5" aria-current="false">5 SPC 管制圖</a>
     <a href="#s6" data-tab="s6" aria-current="false">6 推論統計總覽</a>
-    <span>7 樣本數（規劃中）</span>
+    <a href="#s7" data-tab="s7" aria-current="false">7 樣本數與 LTPD</a>
     <span>8 MSA（規劃中）</span>
   </nav>
 </header>
@@ -1284,6 +1284,148 @@ footer a, .card a { color: var(--act-text); }
   </section>
 </section>
 
+<section id="s7" hidden>
+  <h2 class="sec">7　樣本數規劃：LTPD 與「要測幾個全過」</h2>
+  <p class="sec-lede">驗證試驗常常只判「過或不過」：封口有沒有漏、擊發有沒有失效、保險有沒有鎖住。這類試驗的樣本數，最常用 <b>LTPD（批容許不良率）</b>加上<b>信心水準</b>來決定。本節說明 LTPD 是什麼、什麼時候用、樣本數怎麼算，以及驗證計畫書的理由怎麼寫。</p>
+
+  <section class="card" id="s7-1">
+    <span class="qref">7-1</span>
+    <h3>先認識幾個詞</h3>
+    <div class="scroll-x"><table>
+      <tr><th>名詞</th><th>白話意思</th><th>舉例</th></tr>
+      <tr><td><b>LTPD（RQL、LQ）</b></td><td>「壞到這個程度一定要抓到」的不良率門檻。不良率真的到這麼高時，抽樣方案要有很高的機率判不合格。</td><td>LTPD 10%：整批 10% 會失效，就不能讓它過關。</td></tr>
+      <tr><td><b>信心水準</b></td><td>不良率真的等於 LTPD 時，抽樣方案會判不合格的機率。剩下的（1 − 信心）就是讓壞批過關的風險（消費者風險 β）。</td><td>90% 信心：壞批只有 10% 機會被誤放。</td></tr>
+      <tr><td><b>可靠度 R</b></td><td>R = 1 − LTPD。樣本全過時，可以宣稱的「至少多少比例會通過」。</td><td>LTPD 5% ＝ 可靠度 95%。「95/95」＝95% 信心、95% 可靠度。</td></tr>
+      <tr><td><b>允許失效數 c</b></td><td>樣本裡最多容許幾個失效，仍判合格。</td><td>c = 0：一個失效就判不合格。</td></tr>
+      <tr><td><b>AQL</b></td><td>「好到這個程度要能放行」的不良率。保護的是生產者，用在進料、出貨等連續批次的檢驗。</td><td>AQL 1.0：不良率 1% 的批，大多數要能允收。</td></tr>
+    </table></div>
+    <div class="two" style="margin-top:12px">
+      <div class="inner"><h4 style="margin:0 0 6px">LTPD 問的是</h4><p style="margin:0">壞到多少，<b>一定要抓到</b>？（保護病人、使用者）</p></div>
+      <div class="inner"><h4 style="margin:0 0 6px">AQL 問的是</h4><p style="margin:0">好到多少，<b>可以放行</b>？（保護生產者，不要誤退好批）</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="s7-2">
+    <span class="qref">7-2</span>
+    <h3>動手看：信心、LTPD、允許失效數 → 要測幾個</h3>
+    <p class="help">選好三個參數，下面會算出最少要測幾個，並畫出這個方案的允收機率曲線（OC 曲線）：橫軸是整批真正的不良率，縱軸是「被判合格」的機率。紅點就是 LTPD：不良率到這裡時，被判合格的機率只剩 1 − 信心。</p>
+    <div class="inner">
+      <div class="controls">
+        <div class="ctl"><label for="l_c">信心水準</label><select id="l_c"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></div>
+        <div class="ctl"><label for="l_p">LTPD（可靠度 = 1 − LTPD）</label><select id="l_p"><option value="0.01">1%（可靠度 99%）</option><option value="0.02">2%（可靠度 98%）</option><option value="0.05" selected>5%（可靠度 95%）</option><option value="0.1">10%（可靠度 90%）</option><option value="0.15">15%（可靠度 85%）</option><option value="0.2">20%（可靠度 80%）</option></select></div>
+        <div class="ctl"><label for="l_k">允許失效數 c</label><select id="l_k"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+      </div>
+      <svg class="plot" id="p71" viewBox="0 0 680 320" role="img" aria-label="抽樣方案的允收機率曲線"></svg>
+      <div class="two" style="margin-top:10px">
+        <div class="stat" id="l_v1"></div>
+        <div class="stat" id="l_v2"></div>
+      </div>
+    </div>
+    <ul class="tight help" style="margin-top:12px">
+      <li><b>試試把 c 從 0 改成 1</b>：要測的數量多了一半以上。好處是一個意外失效不會直接判不合格，但試驗成本高很多。</li>
+      <li><b>試試把 LTPD 從 10% 改成 1%</b>：數量大約變 10 倍。要宣稱的可靠度越高，需要的數量越多。</li>
+      <li><b>前提</b>：樣本要能代表要宣稱的產品（批次、模穴、規格涵蓋到），而且每一件的結果互不影響。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s7-3">
+    <span class="qref">7-3</span>
+    <h3>算式</h3>
+    <p class="help">符號：n = 樣本數，c = 允許失效數，p<sub>L</sub> = LTPD，C = 信心水準。</p>
+    <div class="inner texbox">
+      <div class="tex-row"><div class="tex" data-tex="\sum_{k=0}^{c}\binom{n}{k}p_L^{\,k}(1-p_L)^{n-k}\ \le\ 1-C"></div><div class="tex-note"><b>① 通用式。</b>不良率等於 LTPD 時，「失效數 ≤ c」（被判合格）的機率不能超過 1 − C。找滿足這條的最小 n。</div></div>
+      <div class="tex-row"><div class="tex" data-tex="c=0:\ (1-p_L)^n\le 1-C\ \Rightarrow\ n\ge\dfrac{\ln(1-C)}{\ln(1-p_L)}"></div><div class="tex-note"><b>② 全部通過（c = 0）。</b>每一件都過的機率是 (1 − p<sub>L</sub>) 連乘 n 次。95% 信心時近似 n ≈ 3 ÷ p<sub>L</sub>（第 4 章的「3 法則」）。</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="s7-4">
+    <span class="qref">7-4</span>
+    <h3>樣本數速查表</h3>
+    <p class="help">由本頁程式依 7-3 的算式即時計算。規劃時仍以輔助工具「樣本數規劃」的結果為準。</p>
+    <div class="scroll-x"><table id="t74"></table></div>
+  </section>
+
+  <section class="card" id="s7-5">
+    <span class="qref">7-5</span>
+    <h3>用在哪裡：什麼時候用 LTPD</h3>
+    <p class="help">以下為說明用的示意情境，不是特定產品的數據。</p>
+    <div class="scroll-x"><table>
+      <tr><th>情境（示意）</th><th>要回答的問題</th><th>適合 LTPD？</th></tr>
+      <tr><td>設計驗證：保險鎖定時扳機不能擊發</td><td>這個功能能不能宣稱 95% 以上會通過</td><td><b>適合</b>（通過／不通過，零失敗）</td></tr>
+      <tr><td>設計驗證：乾擊 15 次不卡住、不自發擊發</td><td>同上</td><td><b>適合</b></td></tr>
+      <tr><td>滅菌後包裝封口完整、染劑不滲透</td><td>包裝完整性能不能宣稱高可靠度</td><td><b>適合</b></td></tr>
+      <tr><td>運輸模擬後產品功能、包裝完整</td><td>運輸後是否仍符合</td><td><b>適合</b></td></tr>
+      <tr><td>製程確效（PQ）每批抽樣判定</td><td>連續幾批都能做出合格品</td><td><b>適合</b>（各批分開判定）</td></tr>
+      <tr><td>可用性測試：使用者能否完成任務</td><td>多數使用者能正確操作</td><td><b>適合</b>（例如 25 人、允許 2 人失敗）</td></tr>
+      <tr><td>進料、出貨的連續批次抽檢</td><td>這批可不可以收、可不可以出</td><td>不適合，用 <b>AQL</b>（ISO 2859-1）</td></tr>
+      <tr><td>擊發力、拉力、尺寸等量測值</td><td>數值有沒有在規格內</td><td>不適合，用<b>允差區間</b>或 t 檢定（量測值樣本數少很多）</td></tr>
+      <tr><td>新舊設計、與比對品「一樣好」</td><td>差異是否在可接受範圍內</td><td>不適合，用<b>同等性 TOST</b>（第 2 章）</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card" id="s7-6">
+    <span class="qref">7-6</span>
+    <h3>樣本數規劃步驟</h3>
+    <ol class="tight" style="padding-left:1.4em">
+      <li><b>先看資料型態</b>：只判過／不過 → 本章；是量測數值 → 允差區間或 t 檢定。能量數值就不要先轉成過／不過，會多測很多件。</li>
+      <li><b>依風險選可靠度</b>：失效越嚴重，可靠度越高。不知道怎麼選，用輔助工具的「這個項目不合格，最嚴重會怎樣？」先帶出建議值；公司有程序時以程序為準。</li>
+      <li><b>選信心水準</b>：一般用 95%；嚴重度低的項目可用 90%。</li>
+      <li><b>定允許失效數</b>：建議 c = 0。c 大於 0 要說明理由（例如可用性測試容許少數人需要協助）。</li>
+      <li><b>選代表型號</b>：依影響結果的因素選最差條件（最長、最細、面積最大等），說明為什麼能代表其他規格。</li>
+      <li><b>算 n、寫理由</b>：三個參數要一起寫，缺一個別人就無法反推樣本數。</li>
+    </ol>
+    <div class="inner" style="margin-top:10px">
+      <h4 style="margin:0 0 6px">計畫書理由寫法（範本）</h4>
+      <p style="margin:0">本項為通過／不通過試驗，依失效嚴重度採 ○○% 信心、可靠度 ○○%（LTPD ○○%），允許失效 ○ 個，依二項分布計算需 n = ○○。代表型號為 ○○，理由：○○。試驗結果失效數 ≤ ○ 時，判定符合。</p>
+    </div>
+  </section>
+
+  <section class="card" id="s7-7">
+    <span class="qref">7-7</span>
+    <h3>常見的誤解</h3>
+    <ul class="tight">
+      <li><b>「22 個全過，所以不良率是 0%」</b>：不對。只能說「有 90% 信心，不良率低於 10%」。</li>
+      <li><b>「LTPD 跟 AQL 一樣」</b>：不對。同一個方案，AQL 對應的不良率遠低於 LTPD；查 AQL 表抽一次，宣稱不了 LTPD 那麼高的可靠度。</li>
+      <li><b>「只寫『LTPD 10%』就好」</b>：不夠。要同時寫信心水準和允許失效數。</li>
+      <li><b>「n 越多越好，多測的也算進去」</b>：測之前就要定 n 和判定規則；測完再加件數、挑結果，結論不成立。</li>
+      <li><b>「數量太多就降可靠度」</b>：可靠度依風險決定，不依預算決定。數量太多時，改用量測值方法、加嚴試驗條件，或寫明理由。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s7-8">
+    <span class="qref">7-8</span>
+    <h3>在輔助工具怎麼做</h3>
+    <div class="two">
+      <div class="inner">
+        <h4 style="margin:0 0 6px">規劃（測之前）</h4>
+        <ol class="tight" style="padding-left:1.3em">
+          <li>樣本數規劃 → ⑤「要測幾個全過，才能宣稱可靠度？」。</li>
+          <li>「要做什麼」選<b>規劃樣本數</b>。</li>
+          <li>回答嚴重度，或自己填信心水準、要宣稱的可靠度、允許失效數，按「計算」。</li>
+          <li>數量太多時，看下方「樣本數太多時的做法」。</li>
+        </ol>
+      </div>
+      <div class="inner">
+        <h4 style="margin:0 0 6px">評估（已有方案或結果）</h4>
+        <ol class="tight" style="padding-left:1.3em">
+          <li>同一頁「要做什麼」選<b>評估抽樣方案或試驗結果</b>。</li>
+          <li>填樣本數 n、允收數（或實際失效數）。</li>
+          <li>看這個方案能宣稱的可靠度，以及 OC 曲線上的 LTPD。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="scroll-x" style="margin-top:12px"><table>
+      <tr><th>資料型態</th><th>樣本數規劃用哪一張</th></tr>
+      <tr><td>通過／不通過，要宣稱可靠度</td><td>通過／不通過（本章）</td></tr>
+      <tr><td>不良率要低於目標，或比較兩組不良率</td><td>不良率比較（第 4 章）</td></tr>
+      <tr><td>量測值要在規格內（例如 95% 信心、99% 符合）</td><td>允差區間樣本數</td></tr>
+      <tr><td>量測值比較平均</td><td>計量型（t 檢定）（第 3 章）</td></tr>
+      <tr><td>變更前後一樣、不會變差</td><td>同等性（TOST）、不劣性（第 2 章）</td></tr>
+      <tr><td>進料、出貨的批次抽檢</td><td>計數型 AQL</td></tr>
+    </table></div>
+  </section>
+</section>
+
 <footer>
   計算方法：常態分布（σ 視為已知的近似）、t 分布、二項分布、卡方分布與 Fisher 精確檢定（超幾何分布），由本頁 JavaScript 計算，未使用 AI 產生數值。輔助工具的「樣本數規劃」用 t 分布精確計算，小樣本時所需 n 會比本頁略大。<a href="index.html">回到統計輔助工具</a>
 </footer>
@@ -1897,7 +2039,7 @@ footer a, .card a { color: var(--act-text); }
     if (topLink) { topLink.insertAdjacentHTML("beforebegin", `<div class="top-btns"><button type="button" class="top-link top-btn" id="lnTheme"></button></div>`); topLink.previousElementSibling.appendChild(topLink); }
     applyTheme(LS("mdqs.learn.theme") === "dark" ? "dark" : "light");
     $("lnTheme").addEventListener("click", () => { const t = root.getAttribute("data-theme") === "dark" ? "light" : "dark"; LS("mdqs.learn.theme", t); applyTheme(t); redraw(); });
-    function redraw() { try { const cur = ["s1", "s2", "s3", "s4", "s5", "s6"].find(k => !$(k).hidden); if (cur) showTab(cur); } catch (_) {} }
+    function redraw() { try { const cur = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"].find(k => !$(k).hidden); if (cur) showTab(cur); } catch (_) {} }
     // 筆記資料
     const NK = "mdqs.learn.notes";
     const notes = () => { try { return JSON.parse(LS(NK) || "{}") || {}; } catch (_) { return {}; } };
@@ -2046,22 +2188,43 @@ footer a, .card a { color: var(--act-text); }
   function draw6() { draw61(); draw62(); draw63("redraw"); draw64(); draw65(); draw66(); draw67(); draw68(); draw69(); }
   $("g_n").addEventListener("input", draw62); $("ci_go").addEventListener("click", () => draw63(true));
   ["pv_z", "pv_side"].forEach(id => $(id).addEventListener("input", draw65)); $("pv_side").addEventListener("change", draw65);
+
+  // ======== 第 7 節：LTPD 與通過／不通過樣本數 ========
+  function ltpdN(C, p, c) { let n = Math.max(c + 1, Math.ceil(Math.log(1 - C) / Math.log(1 - p))); while (binomCdf(c, n, p) > 1 - C) n++; return n; }
+  function draw71() {
+    const C = +$("l_c").value, p = +$("l_p").value, c = +$("l_k").value, n = ltpdN(C, p, c), pa = binomCdf(c, n, p);
+    const pmax = Math.min(1, p * 2);
+    const F = frame({ svg: "p71", H: 320, x0: 0, x1: pmax, y0: 0, y1: 1, xt: [0, p / 2, p, 1.5 * p, pmax], xf: v => pct(v, v * 100 < 2 ? 1 : 0), yt: [0, .2, .4, .6, .8, 1], yf: v => pct(v, 0), xl: "整批真正的不良率", yl: "被判合格的機率" });
+    let s = F.s + line(q => binomCdf(c, n, q), 0, pmax, F.sx, F.sy, "var(--c-h1)", "", 2.4);
+    s += `<line x1="${F.sx(p)}" x2="${F.sx(p)}" y1="${F.sy(1)}" y2="${F.B}" stroke="var(--bad)" stroke-dasharray="3 4"/>` + dot(F.sx(p), F.sy(pa), "var(--bad)");
+    s += `<text x="${F.sx(p) + 10}" y="${F.sy(pa) - 10}" font-size="12.5" fill="var(--bad)">LTPD ${pct(p, 0)}：判合格機率 ${pct(pa, 1)}（≤ ${pct(1 - C, 0)}）</text>`;
+    $("p71").innerHTML = s;
+    $("l_v1").innerHTML = `<div class="k">最少要測</div><div style="font-size:22px;font-weight:700;margin-top:2px">${n} 個</div><div class="hint" style="font-size:13px">失效數 ≤ ${c} 判合格</div>`;
+    $("l_v2").innerHTML = `<div class="k">白話結論</div><div style="font-size:15px;margin-top:2px">測 ${n} 個、失效不超過 ${c} 個，就有 ${pct(C, 0)} 信心宣稱可靠度至少 <b>${pct(1 - p, 0)}</b>（不良率低於 ${pct(p, 0)}）。</div>`;
+  }
+  function draw74() {
+    const Cs = [0.9, 0.95, 0.99], Ps = [0.01, 0.05, 0.1, 0.2];
+    let h = `<tr><th>信心水準</th><th>允許失效 c</th>${Ps.map(p => `<th>LTPD ${pct(p, 0)}<br><span class="hint">可靠度 ${pct(1 - p, 0)}</span></th>`).join("")}</tr>`;
+    Cs.forEach(C => [0, 1].forEach(c => { h += `<tr><td>${pct(C, 0)}</td><td>${c}</td>${Ps.map(p => `<td class="num">${ltpdN(C, p, c)}</td>`).join("")}</tr>`; }));
+    $("t74").innerHTML = h;
+  }
+  ["l_c", "l_p", "l_k"].forEach(id => $(id).addEventListener("change", draw71));
   function showTab(id) {
     const sub = /^s\d+-\d+$/.test(id || "") && document.getElementById(id) ? id : "";
     if (sub) id = sub.split("-")[0];
     if (sub) setTimeout(() => { const el = $(sub); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
-    const ok = ["s1", "s2", "s3", "s4", "s5", "s6"].includes(id) ? id : "s1";
-    ["s1", "s2", "s3", "s4", "s5", "s6"].forEach(k => { $(k).hidden = k !== ok; });
+    const ok = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"].includes(id) ? id : "s1";
+    ["s1", "s2", "s3", "s4", "s5", "s6", "s7"].forEach(k => { $(k).hidden = k !== ok; });
     document.querySelectorAll("nav.tabs a[data-tab]").forEach(a => a.setAttribute("aria-current", String(a.dataset.tab === ok)));
-    if (ok === "s2") { draw21(); draw22(); dlCalc(); } else if (ok === "s3") { buildTbl(); draw31(); draw32(); } else if (ok === "s4") { draw41(); draw42(); } else if (ok === "s5") { draw5(); } else if (ok === "s6") { draw6(); } else { all(); draw3b(); }
+    if (ok === "s2") { draw21(); draw22(); dlCalc(); } else if (ok === "s3") { buildTbl(); draw31(); draw32(); } else if (ok === "s4") { draw41(); draw42(); } else if (ok === "s5") { draw5(); } else if (ok === "s6") { draw6(); } else if (ok === "s7") { draw71(); draw74(); } else { all(); draw3b(); }
   }
   document.querySelector("nav.tabs").addEventListener("click", e => { const a = e.target.closest("a[data-tab]"); if (!a) return; e.preventDefault(); try { history.replaceState(null, "", "#" + a.dataset.tab); } catch (_) {} showTab(a.dataset.tab); window.scrollTo({ top: 0 }); });
   window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
   // 回到統計輔助工具：GitHub Pages 用相對路徑，其他（claude.ai）用輔助工具網址
   (function () { const ext = "https://claude.ai/artifact/3jLxswUNecKJTLez6QCFSh"; if (!/github\.io$/.test(location.hostname)) document.querySelectorAll('a[href="index.html"]').forEach(a => { a.href = ext; a.target = "_blank"; a.rel = "noopener"; }); })();
   showTab(location.hash.slice(1));
-  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => showTab(["s1", "s2", "s3", "s4", "s5", "s6"].find(k => !$(k).hidden) || "s1"), 150); });
-  window.__learn = { Phi, PhiInv, betaOf, binomCdf, tSf, tInv, tostCalc, ttCalc, dlCalc, cpUpper, propCalc, chiCalc, zeroN };
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => showTab(["s1", "s2", "s3", "s4", "s5", "s6", "s7"].find(k => !$(k).hidden) || "s1"), 150); });
+  window.__learn = { Phi, PhiInv, betaOf, binomCdf, tSf, tInv, tostCalc, ttCalc, dlCalc, cpUpper, propCalc, chiCalc, zeroN, ltpdN };
 })();
 </script>
 <script>
